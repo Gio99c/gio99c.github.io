@@ -1,45 +1,56 @@
----
-layout: default
----
+<html>
+<head>
+<meta charset="utf-8">
+<title>Giuseppe Concialdi</title>
+</head>
+<body>
 
-<header class="row intro">
-  <div class="main">
-    <h1>Giuseppe Concialdi</h1>
-    <p>Senior machine learning engineer in New York.</p>
-  </div>
-</header>
+<h1>Giuseppe Concialdi</h1>
 
-<section class="row">
-  <h2 class="label">about</h2>
-  <div class="main">
-    <p>I work at <a href="https://withrebar.ai">Rebar</a>, where I build AI that reads construction documents: OCR for technical drawings and floor plans, agents that pull the important details out of very long documents, and the pipelines that keep those models accurate in production.</p>
-    <p>Before Rebar I worked in ad tech, and before that I did research on music generation with diffusion models. The part I like most is turning a research result into something people can rely on.</p>
-  </div>
-</section>
+<p>hi, i'm giuseppe. i'm from sicily. i studied in turin, then in chicago, and now i live in new york.</p>
 
-{% if site.show_writing %}
-<section class="row">
-  <h2 class="label">writing</h2>
-  <ul class="list">
-    {% for post in site.posts %}
-    <li><a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a><time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%b %Y" }}</time></li>
-    {% endfor %}
-  </ul>
-</section>
-{% endif %}
+<p>i like models that make things. my thesis was <a href="pdf/ainur-thesis.pdf">ainur</a>, a diffusion model that writes music from lyrics. in 2024 i took it to seoul for icassp and stood next to this poster for two hours:</p>
 
-<section class="row">
-  <h2 class="label">community</h2>
-  <div class="main">
-    <p>I founded the New York chapter of the <a href="https://italiantechclubnyc.com/">Italian Tech Club</a>, a community of Italian founders, investors and engineers in the city.</p>
-  </div>
-</section>
+<img src="img/poster-seoul.jpg" width="384" height="512" alt="me next to the ainur poster at icassp 2024 in seoul">
 
-<section class="row">
-  <h2 class="label">contact</h2>
-  <ul class="links">
-    <li><a href="mailto:{{ site.email }}">{{ site.email }}</a></li>
-    <li><a href="https://github.com/gio99c">GitHub</a></li>
-    <li><a href="https://linkedin.com/in/giuseppe-concialdi">LinkedIn</a></li>
-  </ul>
-</section>
+<p>these days i work at <a href="https://withrebar.ai">rebar</a>, teaching models to read construction drawings.</p>
+
+<p>in new york i also started the local chapter of the <a href="https://italiantechclubnyc.com/">italian tech club</a>. italians in tech, aperol spritz and great conversations:</p>
+
+<img src="img/italian-tech-club.jpg" width="512" height="384" alt="me opening an italian tech club evening in new york, september 2026">
+<img src="img/italian-job.jpg" width="512" height="384" alt="speakers, moderator and organizers after the italian job, an italian tech club talk, september 2026">
+
+<p>in 2024 a sicilian newspaper ran a story about me and gaetano under the headline &laquo;i due picciotti che fanno impazzire gli usa&raquo;, the two kids driving america crazy. the same story is <a href="https://ripost.it/2024/05/13/il-sogno-americano-di-giuseppe-concialdi-e-di-gaetano-coppoletta/">online</a> with a calmer title. il sole 24 ore <a href="https://www.ilsole24ore.com/art/parla-siciliano-rivoluzione-pubblicita-piattaforme-streaming-AFUubDpC">wrote about us</a> too.</p>
+
+<h2>research</h2>
+
+<ol>
+<li><a href="https://ieeexplore.ieee.org/abstract/document/10448078">ainur: harmonizing speed and quality in deep music generation through lyrics-audio embeddings</a> (with alkis koudounas, eliana pastor, barbara di eugenio and elena baralis), icassp 2024, seoul. <a href="https://github.com/Ainur-Music/Ainur">code</a>.</li>
+<li><a href="pdf/ainur-thesis.pdf">ainur: enhancing vocal quality through lyrics-audio embeddings in multimodal deep music generation</a>, master's thesis, 2023 (<a href="https://indigo.uic.edu/articles/thesis/Ainur_Enhancing_Vocal_Quality_through_Lyrics-Audio_Embeddings_in_Multimodal_Deep_Music_Generation/24241876">uic record</a>). <a href="pdf/thesis-defense.pdf">defense slides</a>, <a href="pdf/ainur-architecture.pdf">the architecture</a>, and <a href="pdf/three-minute-thesis.pdf">the whole thing in one slide</a>.</li>
+<li><a href="https://www.learntechlib.org/p/222547/">supporting project work with mixed reality</a> (with ten others), edmedia 2023, vienna.</li>
+</ol>
+
+<h2>notes</h2>
+
+<ol>
+<li><a href="pdf/mathematics-in-machine-learning-gasparini.pdf">mathematics in machine learning, gasparini's part</a>, 53 pages from spring 2022, written with christian montecchiani and michele veronesi.</li>
+<li><a href="pdf/mathematics-in-machine-learning-vaccarino.pdf">mathematics in machine learning, vaccarino's part</a>, 59 pages, written with stefano gioda, alessia leclercq, christian montecchiani, gabriele spina, leonardo tredese and michele veronesi.</li>
+</ol>
+
+<p>both covers ask you to buy us some alcohol. these are the photos on them:</p>
+
+<img src="img/notes-cover-gasparini.jpg" width="384" height="512" alt="the photo on the cover of the first notes: three of us in a big ornate mirror">
+<img src="img/notes-cover-vaccarino.jpg" width="512" height="448" alt="the photo on the cover of the second notes: classmates in a lecture hall, spring 2022">
+
+<h2>projects</h2>
+
+<ol>
+<li><a href="https://github.com/Ainur-Music/Ainur">ainur</a>: music from lyrics and text, open source.</li>
+<li><a href="https://github.com/Gio99c/synthetic_ocr">synthetic_ocr</a>: a generator of synthetic ocr data for mechanical floor plans. rotated, underlined text on noisy backgrounds, millions of samples in a few hours.</li>
+</ol>
+
+<p><a href="mailto:giuseppe.concialdi@gmail.com">giuseppe.concialdi@gmail.com</a>, <a href="https://github.com/gio99c">github</a>, <a href="https://linkedin.com/in/giuseppe-concialdi">linkedin</a></p>
+
+<script defer src="https://cloud.umami.is/script.js" data-website-id="482a717a-8682-4ff1-8d36-e7a0e3740a0a" data-domains="giuseppeconcialdi.com"></script>
+</body>
+</html>

@@ -11,15 +11,11 @@ author:
   description: Machine Learning Engineer focused on LLMs and Generative AI
   location: New York, NY
 
-# Set to true to list posts on the home page
-show_writing: false
-
 # Build settings
 markdown: kramdown
 highlighter: rouge
 plugins:
   - jekyll-sitemap
-  - jekyll-seo-tag
 
 # Collections
 collections:
