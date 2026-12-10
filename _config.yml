@@ -11,22 +11,13 @@ author:
   description: Machine Learning Engineer focused on LLMs and Generative AI
   location: New York, NY
 
-# Navigation
-navigation:
-  - title: Home
-    url: /
-  - title: Writing
-    url: /writing/
-  - title: AI News
-    url: /ai-news/
-  - title: About
-    url: /about/
+# Set to true to list posts on the home page
+show_writing: false
 
 # Build settings
 markdown: kramdown
 highlighter: rouge
 plugins:
-  - jekyll-feed
   - jekyll-sitemap
   - jekyll-seo-tag
 
@@ -35,9 +26,6 @@ collections:
   posts:
     output: true
     permalink: /:title/
-  ai_news:
-    output: true
-    permalink: /ai-news/:name/
 
 # Defaults
 defaults:
@@ -47,12 +35,6 @@ defaults:
     values:
       layout: "post"
       author: Giuseppe Concialdi
-  - scope:
-      path: ""
-      type: "ai_news"
-    values:
-      layout: "ai_news"
-      author: AI News Bot
 
 # Exclude files
 exclude:
@@ -60,3 +42,5 @@ exclude:
   - Gemfile.lock
   - README.md
   - LICENSE
+  - venv
+  - .venv

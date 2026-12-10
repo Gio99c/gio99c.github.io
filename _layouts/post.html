@@ -2,57 +2,40 @@
 layout: default
 ---
 
-<article class="post">
-  <header class="post-header">
-    <h1 class="post-title">{{ page.title | escape }}</h1>
-    <div class="post-meta">
-      <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%B %d, %Y" }}</time>
-      {% if page.author %} • <span>{{ page.author }}</span>{% endif %}
+<article class="row">
+  <time class="label" datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%b %-d, %Y" }}</time>
+  <div class="main">
+    <h1>{{ page.title | escape }}</h1>
+    <div class="prose">
+      {{ content }}
     </div>
-  </header>
-
-  <div class="post-content">
-    {{ content }}
   </div>
+</article>
 
-  <footer class="post-footer">
-    <div class="post-navigation">
-      {% if page.previous.url %}
-        <a class="prev-post" href="{{ page.previous.url | relative_url }}">
-          ← {{ page.previous.title }}
-        </a>
-      {% endif %}
-      
-      {% if page.next.url %}
-        <a class="next-post" href="{{ page.next.url | relative_url }}">
-          {{ page.next.title }} →
-        </a>
-      {% endif %}
-    </div>
-    
-    <div class="back-to-writing">
-      <a href="{{ "/writing/" | relative_url }}">← Back to Writing</a>
-    </div>
-  </footer>
+{% if page.previous.url or page.next.url %}
+<nav class="row" aria-label="More writing">
+  <h2 class="label">more</h2>
+  <ul class="list">
+    {% if page.next.url %}
+    <li><a href="{{ page.next.url | relative_url }}">{{ page.next.title | escape }}</a><time datetime="{{ page.next.date | date_to_xmlschema }}">{{ page.next.date | date: "%b %Y" }}</time></li>
+    {% endif %}
+    {% if page.previous.url %}
+    <li><a href="{{ page.previous.url | relative_url }}">{{ page.previous.title | escape }}</a><time datetime="{{ page.previous.date | date_to_xmlschema }}">{{ page.previous.date | date: "%b %Y" }}</time></li>
+    {% endif %}
+  </ul>
+</nav>
+{% endif %}
 
-  <!-- Comments Section -->
-  {% if page.comments != false %}
-  <div class="comments-section">
-    <h3>Comments</h3>
-    <div id="github-comments"></div>
-    <script>
-      // GitHub Issues Comments
-      (function() {
-        var script = document.createElement('script');
-        script.src = 'https://utteranc.es/client.js';
-        script.setAttribute('repo', 'gio99c/gio99c.github.io');
-        script.setAttribute('issue-term', 'pathname');
-        script.setAttribute('theme', 'github-light');
-        script.setAttribute('crossorigin', 'anonymous');
-        script.async = true;
-        document.getElementById('github-comments').appendChild(script);
-      })();
-    </script>
+{% if page.comments != false %}
+<section class="row">
+  <h2 class="label">comments</h2>
+  <div class="main">
+    <script src="https://utteranc.es/client.js"
+      repo="gio99c/gio99c.github.io"
+      issue-term="pathname"
+      theme="preferred-color-scheme"
+      crossorigin="anonymous"
+      async></script>
   </div>
-  {% endif %}
-</article> 
+</section>
+{% endif %}

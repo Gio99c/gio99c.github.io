@@ -3,6 +3,7 @@ layout: post
 title: "A Practical Recipe for LLM Workflows"
 date: 2025-08-13
 categories: blog
+published: false
 excerpt: "A practical, no-nonsense recipe for LLM workflows: evaluate what matters, design simple systems, prompt with intent, and observe everything so you can ship something that actually works."
 ---
 

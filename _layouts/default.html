@@ -3,25 +3,22 @@
 
 <head>
   <meta charset="utf-8">
-  <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  
-  <title>{% if page.title %}{{ page.title | escape }} - {{ site.title | escape }}{% else %}{{ site.title | escape }}{% endif %}</title>
-  <meta name="description" content="{{ page.excerpt | default: site.description | strip_html | normalize_whitespace | truncate: 160 | escape }}">
-  
-  <link rel="stylesheet" href="{{ "/assets/css/main.css" | relative_url }}?v={{ site.time | date: '%s' }}">
-  <link rel="canonical" href="{{ page.url | replace:'index.html','' | absolute_url }}">
-  <link rel="shortcut icon" type="image/png" href="favicon.png">
-  
-  {% if page.math == true %}
-  <!-- KaTeX for math rendering (opt-in per page via front matter: math: true) -->
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
-  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
-  {% endif %}
-  
-  {% feed_meta %}
+  <meta name="color-scheme" content="light dark">
+
   {% seo %}
+
+  <link rel="preload" href="{{ "/assets/fonts/newsreader-latin.woff2" | relative_url }}" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="{{ "/assets/css/main.css" | relative_url }}?v={{ site.time | date: '%s' }}">
+  <link rel="icon" type="image/png" href="{{ "/favicon.png" | relative_url }}">
+
+  {% if page.math == true %}
+  <!-- KaTeX, opt-in per page with front matter `math: true` -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}, {left: '\\(', right: '\\)', display: false}, {left: '\\[', right: '\\]', display: true}], throwOnError: false});"></script>
+  {% endif %}
 
   {% if jekyll.environment == "production" %}
   <script defer src="https://cloud.umami.is/script.js" data-website-id="482a717a-8682-4ff1-8d36-e7a0e3740a0a"></script>
@@ -29,55 +26,23 @@
 </head>
 
 <body>
-  <header class="site-header">
-    <div class="wrapper">
-      <a class="site-title" href="{{ "/" | relative_url }}">{{ site.title | escape }}</a>
-      
-      <nav class="site-nav">
-        <a href="{{ "/" | relative_url }}" {% if page.url == "/" %}class="current"{% endif %}>Home</a>
-        <a href="{{ "/writing/" | relative_url }}" {% if page.url contains "/writing/" or layout == "post" %}class="current"{% endif %}>Writing</a>
-        <a href="{{ "/ai-news/" | relative_url }}" {% if page.url contains "/ai-news/" or layout == "ai_news" %}class="current"{% endif %}>AI News</a>
-        <a href="{{ "/about/" | relative_url }}" {% if page.url contains "/about/" %}class="current"{% endif %}>About</a>
-      </nav>
-    </div>
-  </header>
+  <div class="site">
+    {% unless page.url == "/" %}
+    <header class="row">
+      <a class="site-name" href="{{ "/" | relative_url }}">{{ site.title | escape }}</a>
+    </header>
+    {% endunless %}
 
-  <main class="page-content">
-    <div class="wrapper">
+    <main>
       {{ content }}
-    </div>
-  </main>
+    </main>
 
-  <footer class="site-footer">
-    <div class="wrapper">
-      <p>&copy; <span id="current-year"></span> {{ site.title }}. Senior Machine Learning Engineer focused on LLMs and Generative AI.</p>
-    <script>document.getElementById('current-year').textContent = new Date().getFullYear();</script>
-    </div>
-  </footer>
+    <footer class="row site-foot">
+      <p class="label">&copy; <span id="year">{{ site.time | date: "%Y" }}</span> {{ site.title | escape }}</p>
+    </footer>
+  </div>
 
-  {% if page.math == true %}
-  <!-- KaTeX auto-render script (only when page.math is true) -->
-  <script>
-    function renderMath() {
-      if (typeof renderMathInElement !== 'undefined') {
-        renderMathInElement(document.body, {
-          delimiters: [
-            {left: "$$", right: "$$", display: true},
-            {left: "$", right: "$", display: false},
-            {left: "\\(", right: "\\)", display: false},
-            {left: "\\[", right: "\\]", display: true}
-          ],
-          throwOnError: false,
-          trust: true
-        });
-      } else {
-        setTimeout(renderMath, 100);
-      }
-    }
-    document.addEventListener("DOMContentLoaded", renderMath);
-    window.addEventListener("load", renderMath);
-  </script>
-  {% endif %}
+  <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
 </body>
 
 </html>

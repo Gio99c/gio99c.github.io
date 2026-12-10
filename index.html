@@ -1,0 +1,45 @@
+---
+layout: default
+---
+
+<header class="row intro">
+  <div class="main">
+    <h1>Giuseppe Concialdi</h1>
+    <p>Senior machine learning engineer in New York.</p>
+  </div>
+</header>
+
+<section class="row">
+  <h2 class="label">about</h2>
+  <div class="main">
+    <p>I work at <a href="https://withrebar.ai">Rebar</a>, where I build AI that reads construction documents: OCR for technical drawings and floor plans, agents that pull the important details out of very long documents, and the pipelines that keep those models accurate in production.</p>
+    <p>Before Rebar I worked in ad tech, and before that I did research on music generation with diffusion models. The part I like most is turning a research result into something people can rely on.</p>
+  </div>
+</section>
+
+{% if site.show_writing %}
+<section class="row">
+  <h2 class="label">writing</h2>
+  <ul class="list">
+    {% for post in site.posts %}
+    <li><a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a><time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%b %Y" }}</time></li>
+    {% endfor %}
+  </ul>
+</section>
+{% endif %}
+
+<section class="row">
+  <h2 class="label">community</h2>
+  <div class="main">
+    <p>I founded the New York chapter of the <a href="https://italiantechclubnyc.com/">Italian Tech Club</a>, a community of Italian founders, investors and engineers in the city.</p>
+  </div>
+</section>
+
+<section class="row">
+  <h2 class="label">contact</h2>
+  <ul class="links">
+    <li><a href="mailto:{{ site.email }}">{{ site.email }}</a></li>
+    <li><a href="https://github.com/gio99c">GitHub</a></li>
+    <li><a href="https://linkedin.com/in/giuseppe-concialdi">LinkedIn</a></li>
+  </ul>
+</section>
